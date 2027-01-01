@@ -1,8 +1,10 @@
 const Spinner = ({ label = 'Loading...' }) => {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-16 text-slate-500">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-200 border-t-indigo-600" />
-      <p className="text-sm">{label}</p>
+    <div className="flex flex-col items-center justify-center gap-3 py-16">
+      <div className="h-10 w-10 animate-spin rounded-xl border-[3px] border-brutal-black border-t-brutal-purple bg-brutal-yellow shadow-brutal-sm" />
+      <p className="font-display text-sm font-bold uppercase tracking-wide text-brutal-black">
+        {label}
+      </p>
     </div>
   );
 };

@@ -12,7 +12,9 @@ import api, { getErrorMessage } from '../services/api';
 import Navbar from '../components/Navbar';
 import Spinner from '../components/Spinner';
 import AlertBanner from '../components/AlertBanner';
-import Badge from '../components/Badge';
+import BrutalCard from '../components/BrutalCard';
+import BrutalButton from '../components/BrutalButton';
+import BrutalBadge from '../components/BrutalBadge';
 
 const CoursesPage = () => {
   const [courses, setCourses] = useState([]);
@@ -150,31 +152,37 @@ const CoursesPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-cream">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        {/* Bento Header */}
+        <BrutalCard
+          surface="yellow"
+          shadow="lg"
+          className="mb-6 flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-7"
+        >
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <BrutalBadge variant="white">{courses.length} Courses</BrutalBadge>
+            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight">
               Courses
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm font-medium text-neutral-800">
               Add courses with details and images, then manage multiple lecture batches.
             </p>
           </div>
-          <button
+          <BrutalButton
             type="button"
+            variant="primary"
             onClick={() => {
               resetForm();
               setShowModal(true);
             }}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4" strokeWidth={2.5} />
             Add Course
-          </button>
-        </div>
+          </BrutalButton>
+        </BrutalCard>
 
         <div className="space-y-3">
           <AlertBanner type="error" message={error} onClose={() => setError('')} />
@@ -188,23 +196,26 @@ const CoursesPage = () => {
         {loading ? (
           <Spinner label="Loading courses..." />
         ) : courses.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-            <BookOpen className="mx-auto h-10 w-10 text-slate-300" />
-            <h3 className="mt-3 text-sm font-semibold text-slate-900">
+          <BrutalCard className="mt-6 px-6 py-16 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl border-2 border-brutal-black bg-brutal-mint shadow-brutal-sm">
+              <BookOpen className="h-7 w-7" strokeWidth={2.5} />
+            </div>
+            <h3 className="mt-4 font-display text-lg font-bold">
               No courses yet
             </h3>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm font-medium text-neutral-600">
               Click &ldquo;Add Course&rdquo; to create your first course.
             </p>
-          </div>
+          </BrutalCard>
         ) : (
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {courses.map((course) => (
-              <div
+              <BrutalCard
                 key={course._id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+                interactive
+                className="flex flex-col overflow-hidden"
               >
-                <div className="relative h-44 w-full bg-slate-100">
+                <div className="relative h-44 w-full border-b-2 border-brutal-black bg-cream">
                   {course.imageUrl ? (
                     <img
                       src={course.imageUrl}
@@ -212,26 +223,26 @@ const CoursesPage = () => {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-50 to-slate-100 text-indigo-300">
-                      <BookOpen className="h-12 w-12" />
+                    <div className="flex h-full w-full items-center justify-center bg-brutal-purple/15 text-brutal-black">
+                      <BookOpen className="h-12 w-12" strokeWidth={2} />
                     </div>
                   )}
                   <div className="absolute right-3 top-3">
-                    <Badge variant={course.level}>{course.level}</Badge>
+                    <BrutalBadge variant={course.level}>{course.level}</BrutalBadge>
                   </div>
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-base font-semibold text-slate-900">
+                  <h3 className="font-display text-lg font-bold leading-snug">
                     {course.name}
                   </h3>
-                  <p className="mt-1.5 line-clamp-2 flex-1 text-sm text-slate-500">
+                  <p className="mt-1.5 line-clamp-2 flex-1 text-sm font-medium text-neutral-600">
                     {course.description}
                   </p>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                      <Calendar className="h-3.5 w-3.5" />
+                  <div className="mt-5 flex items-center justify-between border-t-2 border-dashed border-brutal-black/20 pt-4">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border-2 border-brutal-black bg-cream px-2.5 py-1 font-display text-xs font-bold">
+                      <Calendar className="h-3.5 w-3.5" strokeWidth={2.5} />
                       {course.lectureCount}{' '}
                       {course.lectureCount === 1 ? 'lecture' : 'lectures'}
                     </span>
@@ -241,38 +252,38 @@ const CoursesPage = () => {
                         type="button"
                         onClick={() => handleDeleteCourse(course)}
                         title="Delete course"
-                        className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                        className="rounded-lg border-2 border-brutal-black bg-white p-1.5 text-brutal-black shadow-brutal-sm transition hover:bg-brutal-coral"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4" strokeWidth={2.5} />
                       </button>
-                      <Link
+                      <BrutalButton
+                        as={Link}
                         to={`/admin/courses/${course._id}`}
-                        className="rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
+                        variant="accent"
+                        size="sm"
                       >
                         Manage Batches
-                      </Link>
+                      </BrutalButton>
                     </div>
                   </div>
                 </div>
-              </div>
+              </BrutalCard>
             ))}
           </div>
         )}
       </main>
 
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4 py-10 backdrop-blur-sm">
-          <div className="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-slate-900">
-                Add New Course
-              </h2>
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-brutal-black/60 p-4 py-10 backdrop-blur-[2px]">
+          <BrutalCard shadow="lg" className="w-full max-w-2xl p-6 sm:p-7">
+            <div className="flex items-center justify-between border-b-2 border-brutal-black pb-4">
+              <h2 className="font-display text-xl font-bold">Add New Course</h2>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-lg border-2 border-brutal-black bg-cream p-1.5 transition hover:bg-brutal-coral"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" strokeWidth={2.5} />
               </button>
             </div>
 
@@ -285,7 +296,7 @@ const CoursesPage = () => {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="sm:col-span-2">
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide">
                     Course name
                   </label>
                   <input
@@ -294,18 +305,18 @@ const CoursesPage = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Full-Stack MERN Development"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    className="brutal-input"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide">
                     Level
                   </label>
                   <select
                     value={level}
                     onChange={(e) => setLevel(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    className="brutal-select"
                   >
                     <option value="Beginner">Beginner</option>
                     <option value="Intermediate">Intermediate</option>
@@ -315,7 +326,7 @@ const CoursesPage = () => {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                <label className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide">
                   Description
                 </label>
                 <textarea
@@ -324,31 +335,34 @@ const CoursesPage = () => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Describe what students will learn in this course..."
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                  className="brutal-input"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                  Course image <span className="text-slate-400">(optional, uploaded to Cloudinary)</span>
+                <label className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide">
+                  Course image{' '}
+                  <span className="font-normal normal-case text-neutral-500">
+                    (optional, uploaded to Cloudinary)
+                  </span>
                 </label>
-                <label className="flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-slate-300 p-4 transition hover:border-indigo-400 hover:bg-indigo-50/30">
+                <label className="flex cursor-pointer items-center gap-4 rounded-xl border-2 border-dashed border-brutal-black bg-cream p-4 transition hover:bg-brutal-yellow/40">
                   {imagePreview ? (
                     <img
                       src={imagePreview}
                       alt="Preview"
-                      className="h-16 w-24 rounded-lg object-cover"
+                      className="h-16 w-24 rounded-lg border-2 border-brutal-black object-cover"
                     />
                   ) : (
-                    <div className="flex h-16 w-24 items-center justify-center rounded-lg bg-slate-100 text-slate-400">
-                      <ImagePlus className="h-6 w-6" />
+                    <div className="flex h-16 w-24 items-center justify-center rounded-lg border-2 border-brutal-black bg-white">
+                      <ImagePlus className="h-6 w-6" strokeWidth={2.5} />
                     </div>
                   )}
                   <div className="text-sm">
-                    <p className="font-medium text-slate-700">
+                    <p className="font-display font-bold">
                       {imageFile ? imageFile.name : 'Click to upload course image'}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs font-medium text-neutral-600">
                       PNG, JPG, WebP up to 5 MB
                     </p>
                   </div>
@@ -362,30 +376,31 @@ const CoursesPage = () => {
               </div>
 
               {/* Optional initial lecture assignments */}
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <div className="flex items-center justify-between gap-2">
+              <div className="rounded-xl border-2 border-brutal-black bg-cream p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-900">
+                    <h3 className="font-display text-sm font-bold">
                       Initial Lectures / Batches{' '}
-                      <span className="font-normal text-slate-500">(optional)</span>
+                      <span className="font-normal text-neutral-600">(optional)</span>
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs font-medium text-neutral-600">
                       Assign dates now, or add batches later from Manage Batches.
                     </p>
                   </div>
-                  <button
+                  <BrutalButton
                     type="button"
+                    variant="secondary"
+                    size="sm"
                     onClick={addInitialLectureRow}
                     disabled={instructors.length === 0}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    <Plus className="h-3.5 w-3.5" />
+                    <Plus className="h-3.5 w-3.5" strokeWidth={2.5} />
                     Add Batch
-                  </button>
+                  </BrutalButton>
                 </div>
 
                 {instructors.length === 0 && (
-                  <p className="mt-2 text-xs text-amber-700">
+                  <p className="mt-2 text-xs font-semibold text-brutal-black">
                     Add an instructor first to assign lectures during course creation.
                   </p>
                 )}
@@ -395,7 +410,7 @@ const CoursesPage = () => {
                     {initialLectures.map((row, idx) => (
                       <div
                         key={idx}
-                        className="grid grid-cols-1 gap-2 rounded-lg border border-slate-200 bg-white p-3 sm:grid-cols-12"
+                        className="grid grid-cols-1 gap-2 rounded-xl border-2 border-brutal-black bg-white p-3 sm:grid-cols-12"
                       >
                         <input
                           type="text"
@@ -404,7 +419,7 @@ const CoursesPage = () => {
                             updateLectureRow(idx, 'batchName', e.target.value)
                           }
                           placeholder="Batch 1"
-                          className="rounded-lg border border-slate-300 px-2.5 py-2 text-xs outline-none focus:border-indigo-500 sm:col-span-3"
+                          className="rounded-lg border-2 border-brutal-black px-2.5 py-2 text-xs font-semibold outline-none focus:bg-cream sm:col-span-3"
                         />
                         <select
                           required
@@ -412,7 +427,7 @@ const CoursesPage = () => {
                           onChange={(e) =>
                             updateLectureRow(idx, 'instructorId', e.target.value)
                           }
-                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs outline-none focus:border-indigo-500 sm:col-span-4"
+                          className="rounded-lg border-2 border-brutal-black bg-white px-2.5 py-2 text-xs font-semibold outline-none focus:bg-cream sm:col-span-4"
                         >
                           <option value="">Select instructor</option>
                           {instructors.map((inst) => (
@@ -428,15 +443,15 @@ const CoursesPage = () => {
                           onChange={(e) =>
                             updateLectureRow(idx, 'date', e.target.value)
                           }
-                          className="rounded-lg border border-slate-300 px-2.5 py-2 text-xs outline-none focus:border-indigo-500 sm:col-span-4"
+                          className="rounded-lg border-2 border-brutal-black px-2.5 py-2 text-xs font-semibold outline-none focus:bg-cream sm:col-span-4"
                         />
                         <button
                           type="button"
                           onClick={() => removeLectureRow(idx)}
-                          className="flex items-center justify-center rounded-lg p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600 sm:col-span-1"
+                          className="flex items-center justify-center rounded-lg border-2 border-brutal-black bg-white p-2 transition hover:bg-brutal-coral sm:col-span-1"
                           aria-label="Remove batch"
                         >
-                          <Trash2 className="h-4 w-4" />
+                          <Trash2 className="h-4 w-4" strokeWidth={2.5} />
                         </button>
                       </div>
                     ))}
@@ -444,24 +459,20 @@ const CoursesPage = () => {
                 )}
               </div>
 
-              <div className="flex justify-end gap-2.5 pt-2">
-                <button
+              <div className="flex justify-end gap-3 pt-2">
+                <BrutalButton
                   type="button"
+                  variant="white"
                   onClick={() => setShowModal(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
                 >
                   Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
-                >
+                </BrutalButton>
+                <BrutalButton type="submit" variant="primary" disabled={submitting}>
                   {submitting ? 'Creating...' : 'Create Course'}
-                </button>
+                </BrutalButton>
               </div>
             </form>
-          </div>
+          </BrutalCard>
         </div>
       )}
     </div>

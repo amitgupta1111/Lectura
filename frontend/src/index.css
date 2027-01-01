@@ -4,6 +4,20 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 font-sans;
+    @apply bg-cream text-brutal-black font-sans;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .brutal-input {
+    @apply w-full rounded-xl border-2 border-brutal-black bg-white px-3.5 py-2.5 text-sm font-medium text-brutal-black placeholder:text-neutral-400 outline-none transition focus:-translate-x-0.5 focus:-translate-y-0.5 focus:shadow-brutal-sm;
+  }
+
+  .brutal-select {
+    @apply w-full rounded-xl border-2 border-brutal-black bg-white px-3.5 py-2.5 text-sm font-medium text-brutal-black outline-none transition focus:-translate-x-0.5 focus:-translate-y-0.5 focus:shadow-brutal-sm;
   }
 }

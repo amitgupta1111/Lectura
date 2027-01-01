@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { GraduationCap, LogIn } from 'lucide-react';
+import { CalendarCheck2, GraduationCap, LogIn, ShieldCheck, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../services/api';
 import AlertBanner from '../components/AlertBanner';
+import BrutalCard from '../components/BrutalCard';
+import BrutalButton from '../components/BrutalButton';
+import BrutalBadge from '../components/BrutalBadge';
 
 const LoginPage = () => {
   const { login } = useAuth();
@@ -32,24 +35,73 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-50 via-white to-indigo-50 px-4 py-12">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-200">
-            <GraduationCap className="h-6 w-6" />
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Welcome to Lectura
-          </h1>
-          <p className="mt-1.5 text-sm text-slate-500">
-            Online Lecture Scheduling Module
-          </p>
+    <div className="flex min-h-screen items-center justify-center bg-cream px-4 py-10">
+      <div className="grid w-full max-w-5xl grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Bento Brand Showcase */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-6 lg:grid-cols-2">
+          <BrutalCard
+            surface="purple"
+            shadow="lg"
+            className="flex flex-col justify-between p-7 sm:col-span-2"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-brutal-black bg-brutal-yellow text-brutal-black shadow-brutal-sm">
+                <GraduationCap className="h-6 w-6" strokeWidth={2.5} />
+              </div>
+              <BrutalBadge variant="yellow">MERN Stack</BrutalBadge>
+            </div>
+
+            <div className="mt-8">
+              <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-white">
+                Welcome to Lectura
+              </h1>
+              <p className="mt-3 text-sm font-medium leading-relaxed text-white/90">
+                Online Lecture Scheduling Module for managing courses, batches,
+                and instructors with zero date clashes.
+              </p>
+            </div>
+          </BrutalCard>
+
+          <BrutalCard surface="yellow" className="p-5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-brutal-black bg-white shadow-brutal-sm">
+              <ShieldCheck className="h-5 w-5" strokeWidth={2.5} />
+            </div>
+            <h2 className="mt-4 font-display text-base font-bold">
+              Clash-Proof
+            </h2>
+            <p className="mt-1 text-xs font-medium text-neutral-800">
+              Enforced with MongoDB compound unique indexing.
+            </p>
+          </BrutalCard>
+
+          <BrutalCard surface="mint" className="p-5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-brutal-black bg-white shadow-brutal-sm">
+              <CalendarCheck2 className="h-5 w-5" strokeWidth={2.5} />
+            </div>
+            <h2 className="mt-4 font-display text-base font-bold">
+              Role Dashboards
+            </h2>
+            <p className="mt-1 text-xs font-medium text-neutral-800">
+              Dedicated views for admins and instructors.
+            </p>
+          </BrutalCard>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">Sign in</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Access your admin or instructor dashboard.
+        {/* Auth Form Card */}
+        <BrutalCard
+          shadow="lg"
+          className="flex flex-col justify-center p-7 sm:p-9 lg:col-span-6"
+        >
+          <div className="inline-flex w-fit items-center gap-1.5 rounded-lg border-2 border-brutal-black bg-cream px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wide">
+            <Sparkles className="h-3.5 w-3.5 text-brutal-purple" strokeWidth={2.5} />
+            Sign In
+          </div>
+
+          <h2 className="mt-4 font-display text-2xl font-bold tracking-tight">
+            Access your dashboard
+          </h2>
+          <p className="mt-1 text-sm font-medium text-neutral-600">
+            Enter your credentials to continue.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -58,7 +110,7 @@ const LoginPage = () => {
             <div>
               <label
                 htmlFor="email"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
+                className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide text-brutal-black"
               >
                 Email address
               </label>
@@ -69,14 +121,14 @@ const LoginPage = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                className="brutal-input"
               />
             </div>
 
             <div>
               <label
                 htmlFor="password"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
+                className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide text-brutal-black"
               >
                 Password
               </label>
@@ -87,34 +139,32 @@ const LoginPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                className="brutal-input"
               />
             </div>
 
-            <button
+            <BrutalButton
               type="submit"
+              variant="primary"
+              size="lg"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-2 w-full"
             >
-              <LogIn className="h-4 w-4" />
+              <LogIn className="h-4 w-4" strokeWidth={2.5} />
               {submitting ? 'Signing in...' : 'Sign in'}
-            </button>
+            </BrutalButton>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-500">
+          <p className="mt-6 border-t-2 border-dashed border-brutal-black/20 pt-5 text-center text-sm font-medium text-neutral-700">
             Don&apos;t have an account?{' '}
             <Link
               to="/register"
-              className="font-medium text-indigo-600 hover:text-indigo-700"
+              className="font-display font-bold text-brutal-purple underline decoration-2 underline-offset-2 hover:text-brutal-black"
             >
               Create account
             </Link>
           </p>
-        </div>
-
-        <p className="mt-6 text-center text-xs text-slate-400">
-          Conflict-free scheduling powered by MongoDB compound unique indexing
-        </p>
+        </BrutalCard>
       </div>
     </div>
   );

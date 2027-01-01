@@ -4,6 +4,9 @@ import { GraduationCap, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../services/api';
 import AlertBanner from '../components/AlertBanner';
+import BrutalCard from '../components/BrutalCard';
+import BrutalButton from '../components/BrutalButton';
+import BrutalBadge from '../components/BrutalBadge';
 
 const RegisterPage = () => {
   const { register } = useAuth();
@@ -33,28 +36,46 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-50 via-white to-indigo-50 px-4 py-12">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-200">
-            <GraduationCap className="h-6 w-6" />
+    <div className="flex min-h-screen items-center justify-center bg-cream px-4 py-10">
+      <div className="grid w-full max-w-4xl grid-cols-1 gap-5 lg:grid-cols-12">
+        <BrutalCard
+          surface="yellow"
+          shadow="lg"
+          className="flex flex-col justify-between p-7 lg:col-span-5"
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-brutal-black bg-brutal-purple text-white shadow-brutal-sm">
+              <GraduationCap className="h-6 w-6" strokeWidth={2.5} />
+            </div>
+            <BrutalBadge variant="mint">Instructor</BrutalBadge>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Create an Account
-          </h1>
-          <p className="mt-1.5 text-sm text-slate-500">
-            Register as an instructor to view your assigned lectures
-          </p>
-        </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="mt-8">
+            <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-brutal-black">
+              Join Lectura
+            </h1>
+            <p className="mt-3 text-sm font-medium leading-relaxed text-neutral-800">
+              Create your instructor account to view every lecture batch, course
+              detail, and schedule assigned to you.
+            </p>
+          </div>
+        </BrutalCard>
+
+        <BrutalCard shadow="lg" className="p-7 sm:p-9 lg:col-span-7">
+          <h2 className="font-display text-2xl font-bold tracking-tight">
+            Create an Account
+          </h2>
+          <p className="mt-1 text-sm font-medium text-neutral-600">
+            Register as an instructor to get started.
+          </p>
+
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <AlertBanner type="error" message={error} onClose={() => setError('')} />
 
             <div>
               <label
                 htmlFor="name"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
+                className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide"
               >
                 Full name
               </label>
@@ -65,14 +86,14 @@ const RegisterPage = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Rahul Sharma"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                className="brutal-input"
               />
             </div>
 
             <div>
               <label
                 htmlFor="email"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
+                className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide"
               >
                 Email address
               </label>
@@ -83,14 +104,14 @@ const RegisterPage = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="rahul@lectura.com"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                className="brutal-input"
               />
             </div>
 
             <div>
               <label
                 htmlFor="password"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
+                className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide"
               >
                 Password
               </label>
@@ -102,30 +123,32 @@ const RegisterPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                className="brutal-input"
               />
             </div>
 
-            <button
+            <BrutalButton
               type="submit"
+              variant="primary"
+              size="lg"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-2 w-full"
             >
-              <UserPlus className="h-4 w-4" />
+              <UserPlus className="h-4 w-4" strokeWidth={2.5} />
               {submitting ? 'Creating account...' : 'Register'}
-            </button>
+            </BrutalButton>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-500">
+          <p className="mt-6 border-t-2 border-dashed border-brutal-black/20 pt-5 text-center text-sm font-medium text-neutral-700">
             Already have an account?{' '}
             <Link
               to="/login"
-              className="font-medium text-indigo-600 hover:text-indigo-700"
+              className="font-display font-bold text-brutal-purple underline decoration-2 underline-offset-2 hover:text-brutal-black"
             >
               Sign in
             </Link>
           </p>
-        </div>
+        </BrutalCard>
       </div>
     </div>
   );

@@ -4,7 +4,9 @@ import api, { getErrorMessage } from '../services/api';
 import Navbar from '../components/Navbar';
 import Spinner from '../components/Spinner';
 import AlertBanner from '../components/AlertBanner';
-import Badge from '../components/Badge';
+import BrutalCard from '../components/BrutalCard';
+import BrutalButton from '../components/BrutalButton';
+import BrutalBadge from '../components/BrutalBadge';
 
 const SchedulePage = () => {
   const [lectures, setLectures] = useState([]);
@@ -106,18 +108,28 @@ const SchedulePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-cream">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Lecture Schedule
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Assign lectures to instructors on specific dates without clashes.
-          </p>
-        </div>
+        {/* Bento Header */}
+        <BrutalCard
+          surface="purple"
+          shadow="lg"
+          className="mb-6 flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-7"
+        >
+          <div>
+            <BrutalBadge variant="yellow">
+              {lectures.length} Scheduled
+            </BrutalBadge>
+            <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white">
+              Lecture Schedule
+            </h1>
+            <p className="mt-1 text-sm font-medium text-white/90">
+              Assign lectures to instructors on specific dates without clashes.
+            </p>
+          </div>
+        </BrutalCard>
 
         <div className="space-y-3">
           <AlertBanner type="error" message={error} onClose={() => setError('')} />
@@ -131,26 +143,24 @@ const SchedulePage = () => {
         {loading ? (
           <Spinner label="Loading schedule..." />
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Assign form */}
-            <div className="h-fit rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-base font-semibold text-slate-900">
-                Assign Lecture
-              </h2>
-              <p className="mt-1 text-xs text-slate-500">
+            <BrutalCard shadow="lg" className="h-fit p-6 lg:col-span-4 lg:sticky lg:top-24">
+              <h2 className="font-display text-lg font-bold">Assign Lecture</h2>
+              <p className="mt-1 text-xs font-medium text-neutral-600">
                 One instructor can teach only one lecture per date.
               </p>
 
               <form onSubmit={handleAssign} className="mt-5 space-y-4">
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide">
                     Course
                   </label>
                   <select
                     required
                     value={courseId}
                     onChange={(e) => setCourseId(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    className="brutal-select"
                   >
                     <option value="">Select course</option>
                     {courses.map((course) => (
@@ -162,14 +172,14 @@ const SchedulePage = () => {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide">
                     Instructor
                   </label>
                   <select
                     required
                     value={instructorId}
                     onChange={(e) => setInstructorId(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    className="brutal-select"
                   >
                     <option value="">Select instructor</option>
                     {instructors.map((inst) => (
@@ -182,7 +192,7 @@ const SchedulePage = () => {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                    <label className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide">
                       Batch
                     </label>
                     <input
@@ -190,11 +200,11 @@ const SchedulePage = () => {
                       value={batchName}
                       onChange={(e) => setBatchName(e.target.value)}
                       placeholder="Batch 1"
-                      className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                      className="brutal-input"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                    <label className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide">
                       Date
                     </label>
                     <input
@@ -202,27 +212,30 @@ const SchedulePage = () => {
                       required
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                      className="brutal-input"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                    Topic <span className="text-slate-400">(optional)</span>
+                  <label className="mb-1.5 block font-display text-xs font-bold uppercase tracking-wide">
+                    Topic{' '}
+                    <span className="font-normal normal-case text-neutral-500">
+                      (optional)
+                    </span>
                   </label>
                   <input
                     type="text"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
                     placeholder="Module 1: Fundamentals"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    className="brutal-input"
                   />
                 </div>
 
                 {selectedConflict && (
-                  <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                  <div className="flex items-start gap-2 rounded-xl border-2 border-brutal-black bg-brutal-yellow p-3 text-xs font-semibold text-brutal-black shadow-brutal-sm">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2.5} />
                     <p>
                       Conflict: already assigned to{' '}
                       <strong>
@@ -233,21 +246,22 @@ const SchedulePage = () => {
                   </div>
                 )}
 
-                <button
+                <BrutalButton
                   type="submit"
+                  variant="primary"
                   disabled={submitting || Boolean(selectedConflict)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="w-full"
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-4 w-4" strokeWidth={2.5} />
                   {submitting ? 'Assigning...' : 'Assign Lecture'}
-                </button>
+                </BrutalButton>
               </form>
-            </div>
+            </BrutalCard>
 
             {/* Lectures Table */}
-            <div className="rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-2">
-              <div className="flex flex-col justify-between gap-3 border-b border-slate-100 px-6 py-4 sm:flex-row sm:items-center">
-                <h2 className="text-base font-semibold text-slate-900">
+            <BrutalCard shadow="lg" className="overflow-hidden lg:col-span-8">
+              <div className="flex flex-col justify-between gap-3 border-b-2 border-brutal-black bg-brutal-yellow px-6 py-4 sm:flex-row sm:items-center">
+                <h2 className="font-display text-base font-bold uppercase tracking-wide">
                   All Scheduled Lectures ({filteredLectures.length})
                 </h2>
 
@@ -255,7 +269,7 @@ const SchedulePage = () => {
                   <select
                     value={filterInstructor}
                     onChange={(e) => setFilterInstructor(e.target.value)}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500"
+                    className="rounded-lg border-2 border-brutal-black bg-white px-2.5 py-1.5 text-xs font-bold outline-none shadow-brutal-sm"
                   >
                     <option value="">All instructors</option>
                     {instructors.map((inst) => (
@@ -268,7 +282,7 @@ const SchedulePage = () => {
                     type="date"
                     value={filterDate}
                     onChange={(e) => setFilterDate(e.target.value)}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs outline-none focus:border-indigo-500"
+                    className="rounded-lg border-2 border-brutal-black bg-white px-2.5 py-1.5 text-xs font-bold outline-none shadow-brutal-sm"
                   />
                   {(filterInstructor || filterDate) && (
                     <button
@@ -277,7 +291,7 @@ const SchedulePage = () => {
                         setFilterInstructor('');
                         setFilterDate('');
                       }}
-                      className="rounded-lg px-2 py-1.5 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+                      className="rounded-lg border-2 border-brutal-black bg-white px-2.5 py-1.5 font-display text-xs font-bold shadow-brutal-sm hover:bg-brutal-coral"
                     >
                       Clear
                     </button>
@@ -287,60 +301,62 @@ const SchedulePage = () => {
 
               {filteredLectures.length === 0 ? (
                 <div className="px-6 py-14 text-center">
-                  <Calendar className="mx-auto h-9 w-9 text-slate-300" />
-                  <p className="mt-3 text-sm font-medium text-slate-700">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border-2 border-brutal-black bg-cream">
+                    <Calendar className="h-6 w-6" strokeWidth={2.5} />
+                  </div>
+                  <p className="mt-4 font-display text-sm font-bold">
                     No matching lectures found
                   </p>
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                    <thead className="border-b-2 border-brutal-black bg-cream font-display text-xs font-bold uppercase tracking-wider">
                       <tr>
-                        <th className="px-6 py-3 font-medium">Course</th>
-                        <th className="px-6 py-3 font-medium">Instructor</th>
-                        <th className="px-6 py-3 font-medium">Date</th>
-                        <th className="px-6 py-3 font-medium">Level</th>
-                        <th className="px-6 py-3 text-right font-medium">
-                          Action
-                        </th>
+                        <th className="px-5 py-3">Course</th>
+                        <th className="px-5 py-3">Instructor</th>
+                        <th className="px-5 py-3">Date</th>
+                        <th className="px-5 py-3">Level</th>
+                        <th className="px-5 py-3 text-right">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y-2 divide-brutal-black/15">
                       {filteredLectures.map((lecture) => (
-                        <tr key={lecture._id} className="hover:bg-slate-50/70">
-                          <td className="px-6 py-3.5">
-                            <p className="font-medium text-slate-900">
+                        <tr key={lecture._id} className="transition hover:bg-cream/60">
+                          <td className="px-5 py-3.5">
+                            <p className="font-display font-bold">
                               {lecture.courseId?.name || '—'}
                             </p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs font-medium text-neutral-600">
                               {lecture.batchName || 'Batch 1'}
                               {lecture.topic ? ` · ${lecture.topic}` : ''}
                             </p>
                           </td>
-                          <td className="px-6 py-3.5 text-slate-700">
+                          <td className="px-5 py-3.5 font-semibold">
                             {lecture.instructorId?.name || '—'}
                           </td>
-                          <td className="px-6 py-3.5 font-mono text-xs text-slate-600">
-                            {lecture.date}
+                          <td className="px-5 py-3.5">
+                            <span className="rounded-md border border-brutal-black bg-cream px-2 py-0.5 font-mono text-xs font-semibold">
+                              {lecture.date}
+                            </span>
                           </td>
-                          <td className="px-6 py-3.5">
+                          <td className="px-5 py-3.5">
                             {lecture.courseId?.level ? (
-                              <Badge variant={lecture.courseId.level}>
+                              <BrutalBadge variant={lecture.courseId.level}>
                                 {lecture.courseId.level}
-                              </Badge>
+                              </BrutalBadge>
                             ) : (
                               '—'
                             )}
                           </td>
-                          <td className="px-6 py-3.5 text-right">
+                          <td className="px-5 py-3.5 text-right">
                             <button
                               type="button"
                               onClick={() => handleDelete(lecture._id)}
                               title="Remove lecture"
-                              className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                              className="rounded-lg border-2 border-brutal-black bg-white p-1.5 shadow-brutal-sm transition hover:bg-brutal-coral"
                             >
-                              <Trash2 className="h-4 w-4" />
+                              <Trash2 className="h-4 w-4" strokeWidth={2.5} />
                             </button>
                           </td>
                         </tr>
@@ -349,7 +365,7 @@ const SchedulePage = () => {
                   </table>
                 </div>
               )}
-            </div>
+            </BrutalCard>
           </div>
         )}
       </main>
