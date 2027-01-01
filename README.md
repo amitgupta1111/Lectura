@@ -1,15 +1,16 @@
-# Online Lecture Scheduling Module
+# Lectura — Online Lecture Scheduling Module
 
 A full-stack web application built using the **MERN Stack (MongoDB, Express.js, React.js, and Node.js)** that enables administrators to manage courses, instructors, and lecture schedules while preventing scheduling conflicts.
 
-The application provides separate dashboards for administrators and instructors, ensuring efficient lecture management and scheduling.
+The application provides separate role-based dashboards for administrators and instructors with a **Neobrutalism + Bento Grid** interface, ensuring efficient lecture management and scheduling.
 
 ## 🚀 Tech Stack
 
 ### Frontend
-- React.js
+- React.js (v18)
 - Vite
-- Tailwind CSS
+- Tailwind CSS (Neobrutalism + Bento Grid design system)
+- Lucide React (icons)
 - Axios
 - React Router DOM
 
@@ -20,7 +21,7 @@ The application provides separate dashboards for administrators and instructors,
 - Mongoose
 - JWT Authentication
 - Bcrypt.js
-- Multer
+- Multer (v2.x)
 
 ### Cloud Services & Deployment
 - Cloudinary – Course image storage and management
@@ -35,10 +36,11 @@ The application provides separate dashboards for administrators and instructors,
 - Add and manage courses.
 - Add course details including name, level, description, and image.
 - Upload course images directly to Cloudinary.
+- Optionally assign initial lecture dates during course creation.
 - Add multiple lecture batches to existing courses.
 - Assign lectures to instructors on specific dates.
-- View and manage scheduled lectures.
-- Prevent instructors from being assigned multiple lectures on the same date.
+- View, filter (by instructor/date), and manage scheduled lectures.
+- Prevent instructors from being assigned multiple lectures on the same date (with live UI warning + backend validation).
 
 ### Instructor Panel
 - Secure instructor authentication.
@@ -54,34 +56,38 @@ The application provides separate dashboards for administrators and instructors,
 ## 📁 Project Structure
 
 ```text
-online-lecture-scheduling/
+Lectura/
 │
 ├── frontend/
-│   ├── public/
 │   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── context/
-│   │   ├── services/
+│   │   ├── components/       # Navbar, BrutalCard, BrutalButton, StatCard, BrutalBadge, AlertBanner, ProtectedRoute, Spinner
+│   │   ├── context/          # AuthContext (JWT session state)
+│   │   ├── pages/            # Login, Register, AdminDashboard, Courses, CourseDetail, Instructors, Schedule, InstructorDashboard
+│   │   ├── services/         # Axios instance & interceptors
 │   │   ├── App.jsx
+│   │   ├── index.css
 │   │   └── main.jsx
+│   ├── index.html
+│   ├── tailwind.config.js
+│   ├── vite.config.js
 │   ├── package.json
 │   └── .env
 │
 ├── backend/
 │   ├── api/
-│   │   └── index.js
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── utils/
+│   │   └── index.js          # Express entry point (local & Vercel serverless)
+│   ├── config/               # db.js (cached Mongoose), cloudinary.js
+│   ├── controllers/          # auth, instructor, course, lecture
+│   ├── middleware/           # authMiddleware, uploadMiddleware, errorMiddleware
+│   ├── models/               # User, Course, Lecture
+│   ├── routes/               # authRoutes, instructorRoutes, courseRoutes, lectureRoutes
+│   ├── utils/                # dateUtils.js, generateToken.js, seed.js
 │   ├── package.json
 │   ├── vercel.json
-│   └── .env
+│   ├── .env
+│   └── .env.example
 │
+├── .gitignore
 └── README.md
 ```
 
@@ -113,13 +119,35 @@ CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 
 CLIENT_URL=http://localhost:5173
+PORT=5000
 ```
 
-Start the backend locally using your development script:
+*(Optional, first time only)* Seed the database with a default admin and sample instructors:
+
+```bash
+npm run seed
+```
+
+Default seeded credentials:
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | `admin@lectura.com` | `password123` |
+| Instructor | `rahul@lectura.com` | `password123` |
+| Instructor | `priya@lectura.com` | `password123` |
+| Instructor | `arjun@lectura.com` | `password123` |
+| Instructor | `sneha@lectura.com` | `password123` |
+| Instructor | `vikram@lectura.com` | `password123` |
+
+Start the backend locally:
 
 ```bash
 npm run dev
 ```
+
+> **Windows PowerShell note:** If `npm` is blocked by execution policy in PowerShell, use `npm.cmd` instead (e.g., `npm.cmd run dev`), or run commands in Command Prompt (`cmd.exe`).
+
+API health check: `http://localhost:5000/api/health`
 
 ### 3. Frontend Setup
 
@@ -164,9 +192,32 @@ The application uses MongoDB with the following main collections:
 - Cloudinary Public ID
 
 ### Lectures
-- Course ID
-- Instructor ID
-- Lecture Date
+- Course ID (ref `Course`)
+- Instructor ID (ref `User`)
+- Batch Name
+- Topic (optional)
+- Lecture Date (normalized to UTC midnight `YYYY-MM-DD`)
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| `GET` | `/api/health` | Public | API health check |
+| `POST` | `/api/auth/register` | Public | Register a new account |
+| `POST` | `/api/auth/login` | Public | Authenticate & receive JWT |
+| `GET` | `/api/auth/me` | Private | Get logged-in user profile |
+| `GET` | `/api/instructors` | Admin | List instructors with lecture counts |
+| `POST` | `/api/instructors` | Admin | Add a new instructor |
+| `DELETE` | `/api/instructors/:id` | Admin | Delete an unassigned instructor |
+| `GET` | `/api/courses` | Admin | List all courses with lecture counts |
+| `GET` | `/api/courses/:id` | Admin | Get course details & its batches |
+| `POST` | `/api/courses` | Admin | Create course (supports image + `initialLectures`) |
+| `PUT` | `/api/courses/:id` | Admin | Update course details/image |
+| `DELETE` | `/api/courses/:id` | Admin | Delete course & its lectures |
+| `GET` | `/api/lectures` | Admin | List/filter all scheduled lectures |
+| `POST` | `/api/lectures` | Admin | Schedule a lecture (conflict-checked) |
+| `DELETE` | `/api/lectures/:id` | Admin | Remove a scheduled lecture |
+| `GET` | `/api/lectures/my` | Instructor | Get logged-in instructor's assigned lectures |
 
 ## 📅 Scheduling Logic
 
@@ -192,7 +243,7 @@ This ensures:
 - Different instructors can conduct lectures on the same date.
 - An instructor cannot be assigned two lectures on the same date.
 
-The backend handles duplicate-key errors and returns an appropriate response to the admin.
+The backend normalizes every lecture date to **UTC midnight** (`YYYY-MM-DD`) before querying or saving, and handles duplicate-key errors (`11000`) by returning a `409 Conflict` response to the admin.
 
 ## 🖼️ Image Upload Workflow
 
