@@ -6,7 +6,6 @@ import { getErrorMessage } from '../services/api';
 import AlertBanner from '../components/AlertBanner';
 import BrutalCard from '../components/BrutalCard';
 import BrutalButton from '../components/BrutalButton';
-import BrutalBadge from '../components/BrutalBadge';
 
 const LoginPage = () => {
   const { login } = useAuth();
@@ -35,8 +34,26 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-cream px-4 py-10">
-      <div className="grid w-full max-w-5xl grid-cols-1 gap-5 lg:grid-cols-12">
+    <div className="bg-brutal-grid relative flex min-h-screen items-center justify-center overflow-hidden bg-cream px-4 py-10">
+      {/* Subtle Neobrutalist decorative accents */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-10 -top-10 h-36 w-36 rotate-12 rounded-2xl border-2 border-brutal-black bg-brutal-yellow shadow-brutal"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-12 right-10 h-32 w-32 -rotate-12 rounded-full border-2 border-brutal-black bg-brutal-mint shadow-brutal"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-14 top-12 hidden h-12 w-12 rotate-45 rounded-lg border-2 border-brutal-black bg-brutal-purple shadow-brutal-sm lg:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-16 left-16 hidden h-10 w-10 -rotate-12 rounded-lg border-2 border-brutal-black bg-brutal-coral shadow-brutal-sm lg:block"
+      />
+
+      <div className="relative z-10 grid w-full max-w-5xl grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Bento Brand Showcase */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-6 lg:grid-cols-2">
           <BrutalCard
@@ -48,7 +65,6 @@ const LoginPage = () => {
               <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-brutal-black bg-brutal-yellow text-brutal-black shadow-brutal-sm">
                 <GraduationCap className="h-6 w-6" strokeWidth={2.5} />
               </div>
-              <BrutalBadge variant="yellow">MERN Stack</BrutalBadge>
             </div>
 
             <div className="mt-8">
