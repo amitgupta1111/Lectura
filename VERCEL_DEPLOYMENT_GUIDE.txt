@@ -1,0 +1,153 @@
+================================================================================
+        LECTURA - STEP-BY-STEP VERCEL DEPLOYMENT GUIDE (FRONTEND + BACKEND)
+================================================================================
+
+This project is deployed as TWO separate Vercel projects from the same GitHub
+repository:
+  1. Backend Project  (Root Directory: backend)
+  2. Frontend Project (Root Directory: frontend)
+
+Deploy the BACKEND first so you can copy its live URL into the frontend's
+VITE_API_URL environment variable.
+
+--------------------------------------------------------------------------------
+STEP 0: BEFORE YOU DEPLOY (CHECKLIST)
+--------------------------------------------------------------------------------
+
+1. Push your latest code to GitHub.
+   - Make sure backend/.env and frontend/.env are NOT pushed to GitHub.
+   - Your .gitignore already ignores .env and node_modules/.
+   - Double-check on GitHub that no secrets/API keys appear in the repo.
+
+2. MongoDB Atlas Network Access:
+   - Log in to MongoDB Atlas -> Security -> Network Access.
+   - Click "Add IP Address" -> select "Allow Access from Anywhere" (0.0.0.0/0).
+   - Confirm and save. (Vercel serverless functions use dynamic outbound IPs.)
+
+3. Have your keys ready from backend/.env:
+   - MONGODB_URI
+   - JWT_SECRET
+   - CLOUDINARY_CLOUD_NAME
+   - CLOUDINARY_API_KEY
+   - CLOUDINARY_API_SECRET
+
+4. (Important for React Router) Add frontend/vercel.json BEFORE deploying
+   the frontend so refreshing routes like /admin/courses or /instructor
+   does NOT show a 404 error. Contents of frontend/vercel.json:
+
+   {
+     "rewrites": [
+       { "source": "/(.*)", "destination": "/index.html" }
+     ]
+   }
+
+   Commit and push this file to GitHub if you add it.
+
+--------------------------------------------------------------------------------
+STEP 1: DEPLOY THE BACKEND ON VERCEL
+--------------------------------------------------------------------------------
+
+1. Go to https://vercel.com and log in with GitHub.
+2. Click "Add New..." -> "Project".
+3. Import your Lectura GitHub repository.
+4. Configure the project:
+   - Project Name: lectura-backend (or any name you like)
+   - Framework Preset: Other
+   - Root Directory: Click "Edit" and select  backend
+   - Leave Build Command / Output Directory at their defaults
+     (backend/vercel.json already configures api/index.js with @vercel/node).
+5. Expand "Environment Variables" and add ALL of these:
+   - MONGODB_URI             = your MongoDB Atlas connection string
+   - JWT_SECRET              = your strong secret string
+   - CLOUDINARY_CLOUD_NAME   = your Cloudinary cloud name
+   - CLOUDINARY_API_KEY      = your Cloudinary API key
+   - CLOUDINARY_API_SECRET   = your Cloudinary API secret
+   - CLIENT_URL              = http://localhost:5173
+                               (temporary placeholder - you will update this
+                                after deploying the frontend in Step 3!)
+6. Click "Deploy" and wait for it to finish.
+7. Copy your live backend URL (example: https://lectura-backend.vercel.app).
+8. TEST IT: Open this URL in your browser:
+   https://<YOUR-BACKEND-URL>/api/health
+   You should see:
+   {"success":true,"message":"Online Lecture Scheduling API is running",...}
+
+--------------------------------------------------------------------------------
+STEP 2: DEPLOY THE FRONTEND ON VERCEL
+--------------------------------------------------------------------------------
+
+1. Go back to your Vercel Dashboard -> click "Add New..." -> "Project".
+2. Import the SAME Lectura GitHub repository again.
+3. Configure the project:
+   - Project Name: lectura-frontend (or any name you like)
+   - Framework Preset: Vite
+   - Root Directory: Click "Edit" and select  frontend
+   - Build Command: npm run build
+   - Output Directory: dist
+4. Expand "Environment Variables" and add:
+   - VITE_API_URL = https://<YOUR-BACKEND-URL>/api
+   (IMPORTANT: Make sure it ends with /api and has NO trailing slash after it.
+    Example: https://lectura-backend.vercel.app/api)
+5. Click "Deploy" and wait for it to finish.
+6. Copy your live frontend URL (example: https://lectura-frontend.vercel.app).
+
+--------------------------------------------------------------------------------
+STEP 3: CONNECT CORS (UPDATE CLIENT_URL & REDEPLOY BACKEND)
+--------------------------------------------------------------------------------
+
+1. Open your BACKEND project on Vercel.
+2. Go to Settings -> Environment Variables.
+3. Edit CLIENT_URL and set it to your exact live frontend URL:
+   CLIENT_URL = https://<YOUR-FRONTEND-URL>
+   (Example: https://lectura-frontend.vercel.app — NO trailing slash!)
+   Tip: To allow multiple origins (e.g. local + production), separate by comma:
+   CLIENT_URL = https://lectura-frontend.vercel.app,http://localhost:5173
+4. Click "Save".
+5. Go to the "Deployments" tab of your BACKEND project.
+6. Click the three dots (...) on the latest deployment -> "Redeploy".
+   (Vercel only applies updated environment variables AFTER a redeploy.)
+
+--------------------------------------------------------------------------------
+STEP 4: VERIFY YOUR LIVE APP
+--------------------------------------------------------------------------------
+
+1. Open https://<YOUR-FRONTEND-URL> in your browser.
+2. Try logging in (if you seeded your MongoDB database locally with
+   `npm run seed`, the same users are already in MongoDB Atlas!):
+   - Admin:      admin@lectura.com / password123
+   - Instructor: rahul@lectura.com / password123
+3. Test:
+   - Creating a course (with an image upload to Cloudinary)
+   - Adding a lecture batch to an instructor
+   - Trying to assign the SAME instructor on the SAME date (should block!)
+   - Logging in as that instructor to confirm they see their assigned lecture
+   - Refreshing the browser on /admin/courses (should NOT 404)
+
+--------------------------------------------------------------------------------
+COMMON TROUBLESHOOTING
+--------------------------------------------------------------------------------
+
+* CORS Error in browser console:
+  - Check CLIENT_URL in backend Vercel env vars matches the frontend URL
+    EXACTLY (https://, no trailing slash).
+  - Remember to REDEPLOY the backend after changing CLIENT_URL.
+
+* Frontend calls http://localhost:5000/api instead of Vercel backend:
+  - Check VITE_API_URL in frontend Vercel env vars.
+  - Remember to REDEPLOY the frontend after changing VITE_API_URL
+    (Vite bakes env vars in at build time!).
+
+* 404 NOT_FOUND when refreshing a page like /admin/courses:
+  - Make sure frontend/vercel.json exists with the rewrite rule from Step 0,
+    push to GitHub, and let Vercel redeploy.
+
+* MongoDB connection error / timeout on backend:
+  - Check MONGODB_URI has the right password (no unencoded special chars).
+  - Check Atlas Network Access allows 0.0.0.0/0.
+  - Check Vercel -> Backend Project -> Logs / Functions for the exact error.
+
+* Image upload fails on course creation:
+  - Verify CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and
+    CLOUDINARY_API_SECRET are all set correctly in backend Vercel env vars.
+
+================================================================================
